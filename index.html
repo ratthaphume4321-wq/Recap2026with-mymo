@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Recap: พีช &amp; พี่โม</title>
+
+  <!-- Google Fonts: Prompt & Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF9F5',
+            melonPink: '#FF6B81',
+            melonRed: '#FF4757',
+            melonSoft: '#FFE8EC',
+            melonBorder: '#FFC6D0',
+            freshGreen: '#2ED573',
+            mintGreen: '#7BED9F',
+            mintSoft: '#E7FBF0',
+            mintBorder: '#B7F0CF',
+            inkMain: '#2B2428',
+            inkMuted: '#7A6B72'
+          },
+          fontFamily: {
+            sans: ['Prompt', 'Noto Sans Thai', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 14px 36px -12px rgba(255, 71, 87, 0.14)',
+            soft: '0 8px 24px -8px rgba(46, 213, 115, 0.14)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base page styling & subtle watermelon dot background */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+      background-color: #FFF9F5;
+      background-image:
+        radial-gradient(rgba(255, 107, 129, 0.12) 1.25px, transparent 1.25px),
+        radial-gradient(rgba(46, 213, 115, 0.10) 1.25px, transparent 1.25px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #2B2428;
+      overflow-x: hidden;
+    }
+
+    /* Hide scrollbars on horizontal snap carousel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Floating decorative animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(4deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(8px) rotate(-5deg); }
+    }
+    .float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+    .float-reverse {
+      animation: floatReverse 6.2s ease-in-out infinite;
+    }
+
+    /* Avatar ring glow */
+    .avatar-ring {
+      box-shadow:
+        0 0 0 6px rgba(255, 107, 129, 0.18),
+        0 0 0 12px rgba(123, 237, 159, 0.22),
+        0 18px 34px -10px rgba(255, 71, 87, 0.24);
+    }
+
+    /* Smooth collapsible letter container (starts closed/collapsed) */
+    .letter-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      opacity: 0;
+    }
+    .letter-collapse.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .letter-inner {
+      overflow: hidden;
+    }
+
+    /* Subtle circular/pill popup toast transition */
+    .popup-toast {
+      transform: translate(-50%, 12px) scale(0.95);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      pointer-events: none;
+    }
+    .popup-toast.show {
+      transform: translate(-50%, 0) scale(1);
+      opacity: 1;
+    }
+
+    /* Custom range slider for audio progress */
+    input[type="range"].melon-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #FFE8EC;
+      outline: none;
+    }
+    input[type="range"].melon-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #FF4757;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(255, 71, 87, 0.35);
+      cursor: pointer;
+    }
+    input[type="range"].melon-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #FF4757;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(255, 71, 87, 0.35);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-melonSoft selection:text-melonRed">
+
+  <!-- Full-screen Soft Pastel Confetti Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- Subtle Circular/Pill Popup Toast Confirmation -->
+  <div
+    id="popup-toast"
+    role="status"
+    aria-live="polite"
+    class="popup-toast fixed bottom-6 left-1/2 z-50 max-w-[90vw] px-4 py-2.5 rounded-full bg-inkMain/95 text-white text-xs sm:text-sm font-medium shadow-card border border-white/15 flex items-center gap-2 whitespace-nowrap"
+  >
+    <span id="popup-toast-badge" class="w-5 h-5 rounded-full bg-melonRed text-white flex items-center justify-center text-[11px] shrink-0">🍉</span>
+    <span id="popup-toast-text" class="truncate">ไปเที่ยวไหนกันดี</span>
+  </div>
+
+  <!-- =========================================================
+       TOP BAR ("2026 With P'Mo" + "ข้ามไปตอนจบ ✨")
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-melonSoft/80">
+    <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-freshGreen shrink-0"></span>
+        <span class="font-bold text-inkMain text-sm sm:text-base truncate">2026 With P'Mo</span>
+      </div>
+      <button
+        type="button"
+        id="jump-end-btn"
+        onclick="scrollToSection('ending-section')"
+        class="shrink-0 px-3.5 py-1.5 rounded-full bg-mintSoft text-freshGreen border border-mintBorder text-xs font-semibold hover:bg-mintGreen/25 active:scale-95 transition-all"
+      >
+        ข้ามไปตอนจบ ✨
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-4 pt-5 pb-12 space-y-6">
+
+    <!-- =========================================================
+         COVER CARD
+    ========================================================== -->
+    <section id="cover-section" class="relative bg-white rounded-[2.25rem] shadow-card border border-melonSoft px-6 py-8 sm:py-10 flex flex-col items-center text-center overflow-hidden">
+      <!-- Floating decorative accents -->
+      <span class="float-slow absolute top-14 left-5 text-2xl opacity-35 select-none pointer-events-none" aria-hidden="true">🍉</span>
+      <span class="float-reverse absolute top-44 right-5 text-2xl opacity-35 select-none pointer-events-none" aria-hidden="true">✨</span>
+      <span class="float-slow absolute bottom-24 left-6 text-xl opacity-30 select-none pointer-events-none" aria-hidden="true">🤍</span>
+
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-mintSoft border border-mintBorder text-freshGreen text-xs sm:text-sm font-medium mb-7 relative z-10">
+        <span>🍉</span>
+        <span>Special QR Edition • 2026</span>
+      </div>
+
+      <!-- Circular photo frame with heart badge (13982.jpg) -->
+      <div class="relative mb-7 z-10">
+        <div class="w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-melonSoft border-[5px] border-white avatar-ring overflow-hidden flex items-center justify-center">
+          <img
+            src="13982.jpg"
+            alt="13982.jpg - ภาพหน้าปก 2026 Recap พีช & พี่โม"
+            class="w-full h-full object-cover"
+            onerror="this.onerror=null;this.src='https://placehold.co/400x400/FFE8EC/FF4757?text=13982.jpg';"
+          />
+        </div>
+        <div class="absolute bottom-1 right-1 w-12 h-12 rounded-full bg-white shadow-soft border border-melonSoft flex items-center justify-center text-xl" aria-hidden="true">
+          💖
+        </div>
+      </div>
+
+      <!-- Heading -->
+      <h1 class="text-2xl sm:text-3xl font-bold text-inkMain leading-snug tracking-tight mb-3 relative z-10">
+        2026 Recap: <span class="text-melonRed">พีช &amp; พี่โม</span>
+      </h1>
+
+      <!-- Intro text -->
+      <p class="text-sm text-inkMuted leading-relaxed max-w-xs mb-7 relative z-10">
+        รวมความทรงจำดี ๆ รอยยิ้ม และเรื่องราวของเราตลอดปี 2026 ที่ผ่านมา เตรียมพร้อมแล้วกดเริ่มดูกันเลยนะ
+      </p>
+
+      <!-- Start button -->
+      <button
+        type="button"
+        id="start-recap-btn"
+        onclick="scrollToSection('music-section')"
+        class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-melonRed to-melonPink text-white font-semibold text-base shadow-card hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2 relative z-10"
+      >
+        <span>เริ่มดู Recap 2026</span>
+        <span aria-hidden="true">-&gt;</span>
+      </button>
+
+      <p class="text-[11px] text-inkMuted/80 mt-4 relative z-10">
+        สไลด์ลงเพื่อย้อนดูทุกโมเมนต์ • Made with love by Peach
+      </p>
+    </section>
+
+    <!-- =========================================================
+         COMPACT WATERMELON MUSIC PLAYER WIDGET
+    ========================================================== -->
+    <section id="music-section" class="bg-white rounded-3xl p-4 shadow-soft border border-melonSoft">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Play / Pause button -->
+        <button
+          type="button"
+          id="music-play-btn"
+          onclick="toggleAudioPlayback()"
+          aria-label="เล่นหรือหยุดเพลง"
+          class="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-melonRed to-melonPink text-white flex items-center justify-center text-lg font-bold shadow-sm hover:brightness-105 active:scale-95 transition-all"
+        >
+          <span id="music-play-icon">▶</span>
+        </button>
+
+        <!-- Track Info -->
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm">🍉</span>
+            <p class="text-sm font-bold text-inkMain truncate">รักจากดวงใจ</p>
+          </div>
+          <p id="music-subtitle" class="text-xs text-inkMuted truncate">
+            สุชาติ ชวางกูร • เลือกไฟล์ MP3 เพื่อเล่นในเครื่อง
+          </p>
+        </div>
+
+        <!-- Upload + YouTube fallback -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <label
+            for="audio-upload-input"
+            class="px-3 py-2 rounded-xl bg-mintSoft text-freshGreen border border-mintBorder text-xs font-semibold cursor-pointer hover:bg-mintGreen/20 active:scale-95 transition-all"
+          >
+            ไฟล์ MP3
+          </label>
+          <input
+            id="audio-upload-input"
+            type="file"
+            accept="audio/*"
+            class="hidden"
+            onchange="handleAudioFileChange(event)"
+          />
+          <a
+            href="https://www.youtube.com/results?search_query=%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%94%E0%B8%A7%E0%B8%87%E0%B9%83%E0%B8%88+%E0%B8%AA%E0%B8%B8%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4+%E0%B8%8A%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B9%E0%B8%A3"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-2 rounded-xl bg-melonSoft text-melonRed border border-melonBorder text-xs font-semibold hover:bg-melonPink/20 active:scale-95 transition-all"
+          >
+            YouTube
+          </a>
+        </div>
+      </div>
+
+      <!-- Progress bar & time -->
+      <div class="mt-3.5 flex items-center gap-2.5">
+        <span id="music-current-time" class="text-[11px] tabular-nums text-inkMuted w-9">0:00</span>
+        <input
+          id="music-progress"
+          type="range"
+          min="0"
+          max="100"
+          value="0"
+          step="0.1"
+          aria-label="แถบเวลาเพลง"
+          class="melon-slider flex-1"
+          oninput="seekAudio(this.value)"
+        />
+        <span id="music-duration" class="text-[11px] tabular-nums text-inkMuted w-9 text-right">0:00</span>
+      </div>
+
+      <audio id="recap-audio" preload="metadata"></audio>
+    </section>
+
+    <!-- =========================================================
+         OUR STORY CAROUSEL (CHAPTER 01 - 04)
+    ========================================================== -->
+    <section id="story-section" class="space-y-3">
+      <div class="px-1">
+        <span class="inline-block px-3 py-1 rounded-full bg-mintSoft text-freshGreen border border-mintBorder text-[11px] font-semibold tracking-wider uppercase mb-1.5">
+          OUR STORY
+        </span>
+        <div class="flex items-end justify-between gap-2">
+          <h2 class="text-xl sm:text-2xl font-bold text-inkMain">เรื่องราวในปี 2026</h2>
+          <span class="text-xs text-inkMuted whitespace-nowrap">ปัดดูเรื่อย ๆ เลย -&gt;</span>
+        </div>
+      </div>
+
+      <div id="story-carousel" class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 no-scrollbar">
+        <!-- Chapter 01 -->
+        <article class="snap-center shrink-0 w-[85%] bg-white rounded-3xl p-4 shadow-card border border-melonSoft flex flex-col">
+          <div class="relative w-full aspect-[4/3] rounded-2xl bg-melonSoft overflow-hidden mb-3.5">
+            <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-white/95 text-melonRed text-xs font-semibold shadow-sm">
+              Chapter 01
+            </span>
+            <img
+              src="13983.jpg"
+              alt="13983.jpg - Chapter 01"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null;this.src='https://placehold.co/640x480/FFE8EC/FF4757?text=13983.jpg';"
+            />
+          </div>
+          <h3 class="text-base font-bold text-inkMain mb-1">จุดเริ่มต้นของความรู้จัก</h3>
+          <p class="text-sm text-inkMuted leading-relaxed">
+            ถึงแม้ว่านี่จะไม่ใช่ของปีนี้ แต่นี้คือครั้งแรกที่เราเจอกัน และได้รู้จักกัน🍉🤍
+          </p>
+        </article>
+
+        <!-- Chapter 02 -->
+        <article class="snap-center shrink-0 w-[85%] bg-white rounded-3xl p-4 shadow-soft border border-mintBorder flex flex-col">
+          <div class="relative w-full aspect-[4/3] rounded-2xl bg-mintSoft overflow-hidden mb-3.5">
+            <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-white/95 text-freshGreen text-xs font-semibold shadow-sm">
+              Chapter 02
+            </span>
+            <img
+              src="3728.jpg"
+              alt="3728.jpg - Chapter 02"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null;this.src='https://placehold.co/640x480/E7FBF0/2ED573?text=3728.jpg';"
+            />
+          </div>
+          <h3 class="text-base font-bold text-inkMain mb-1">รูปคู่รูปแรกของเรา</h3>
+          <p class="text-sm text-inkMuted leading-relaxed">
+            ที่จริงรูปนี้ไม่ได้มีอะไรเลย แต่มันสำคัญขึ้นมา เพราะ มันคือรูปคู่รูปแรกของเรา👫
+          </p>
+        </article>
+
+        <!-- Chapter 03 -->
+        <article class="snap-center shrink-0 w-[85%] bg-white rounded-3xl p-4 shadow-card border border-melonSoft flex flex-col">
+          <div class="relative w-full aspect-[4/3] rounded-2xl bg-melonSoft overflow-hidden mb-3.5">
+            <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-white/95 text-melonRed text-xs font-semibold shadow-sm">
+              Chapter 03
+            </span>
+            <img
+              src="12536.jpg"
+              alt="12536.jpg - Chapter 03"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null;this.src='https://placehold.co/640x480/FFE8EC/FF4757?text=12536.jpg';"
+            />
+          </div>
+          <h3 class="text-base font-bold text-inkMain mb-1">ลอยกระทงด้วยกัน</h3>
+          <p class="text-sm text-inkMuted leading-relaxed">
+            รูปนี้ดีมาก เพราะนี้คือครั้งเมื่อเราลอยกระทงด้วยกัน และเป็นกระทงปีแรกที่เค้ามีแก
+          </p>
+        </article>
+
+        <!-- Chapter 04 -->
+        <article class="snap-center shrink-0 w-[85%] bg-white rounded-3xl p-4 shadow-soft border border-mintBorder flex flex-col">
+          <div class="relative w-full aspect-[4/3] rounded-2xl bg-mintSoft overflow-hidden mb-3.5">
+            <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-white/95 text-freshGreen text-xs font-semibold shadow-sm">
+              Chapter 04
+            </span>
+            <img
+              src="12663.jpg"
+              alt="12663.jpg - Chapter 04"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null;this.src='https://placehold.co/640x480/E7FBF0/2ED573?text=12663.jpg';"
+            />
+          </div>
+          <h3 class="text-base font-bold text-inkMain mb-1">มื้อพิเศษข้าง ๆ กัน</h3>
+          <p class="text-sm text-inkMuted leading-relaxed">
+            ถึงมันจะไม่ใช่ข้าวที่หรูหราอะไร แต่มันพิเศษและดีในทุกๆครั้งเมื่อเค้ามีแกนั่งกินข้าวข้างๆ ด้วยกัน
+          </p>
+        </article>
+      </div>
+
+      <!-- Carousel Dots -->
+      <div id="carousel-dots" class="flex items-center justify-center gap-2 pt-1" aria-label="ตัวบ่งชี้บทเรื่องราว">
+        <button type="button" onclick="scrollCarouselTo(0)" class="carousel-dot w-6 h-2 rounded-full bg-melonRed transition-all" aria-label="ไปที่ Chapter 01"></button>
+        <button type="button" onclick="scrollCarouselTo(1)" class="carousel-dot w-2 h-2 rounded-full bg-melonBorder transition-all" aria-label="ไปที่ Chapter 02"></button>
+        <button type="button" onclick="scrollCarouselTo(2)" class="carousel-dot w-2 h-2 rounded-full bg-melonBorder transition-all" aria-label="ไปที่ Chapter 03"></button>
+        <button type="button" onclick="scrollCarouselTo(3)" class="carousel-dot w-2 h-2 rounded-full bg-melonBorder transition-all" aria-label="ไปที่ Chapter 04"></button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2026 BY NUMBERS (2x2 GRID)
+    ========================================================== -->
+    <section id="numbers-section" class="space-y-3">
+      <div class="px-1">
+        <span class="inline-block px-3 py-1 rounded-full bg-melonSoft text-melonRed border border-melonBorder text-[11px] font-semibold tracking-wider uppercase mb-1.5">
+          2026 BY NUMBERS
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-inkMain">สถิติความน่ารักของเรา</h2>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3.5">
+        <div class="bg-white rounded-3xl p-5 shadow-card border border-melonSoft text-center">
+          <div class="text-2xl mb-1.5">📅</div>
+          <div id="days-together-value" class="text-3xl font-bold text-melonRed">0</div>
+          <div class="text-xs text-inkMuted mt-1">เวลาที่อยู่ด้วยกันมา</div>
+          <div class="text-[11px] text-inkMuted/75 mt-0.5">ตั้งแต่ 24 ก.ค. 2569</div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 shadow-soft border border-mintBorder text-center">
+          <div class="text-2xl mb-1.5">🍉</div>
+          <div class="text-3xl font-bold text-freshGreen">∞</div>
+          <div class="text-xs text-inkMuted mt-1">ความน่ารักของพี่โม</div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 shadow-soft border border-mintBorder text-center">
+          <div class="text-2xl mb-1.5">📸</div>
+          <div class="text-3xl font-bold text-freshGreen">99+</div>
+          <div class="text-xs text-inkMuted mt-1">รูปความทรงจำสุดโปรด</div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 shadow-card border border-melonSoft text-center">
+          <div class="text-2xl mb-1.5">🥺</div>
+          <div class="text-3xl font-bold text-melonRed">100%</div>
+          <div class="text-xs text-inkMuted mt-1">ความตั้งใจที่อยากดูแล</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         COLLAPSIBLE SPECIAL MESSAGE CARD (DIRECT TOGGLE, NO QR GATE)
+    ========================================================== -->
+    <section id="letter-section" class="bg-gradient-to-b from-melonSoft/75 via-white to-mintSoft/55 rounded-[2rem] p-6 shadow-card border border-melonSoft text-center">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-white shadow-soft border border-melonSoft flex items-center justify-center text-2xl mb-3" aria-hidden="true">
+        💌
+      </div>
+      <h2 class="text-xl font-bold text-inkMain">ข้อความพิเศษถึงพี่โม</h2>
+      <p class="text-xs text-inkMuted mt-1">
+        แตะปุ่มด้านล่างเพื่อเปิดอ่านการ์ดส่งท้ายปี 2026
+      </p>
+
+      <div class="mt-4">
+        <button
+          type="button"
+          id="toggle-letter-btn"
+          onclick="toggleLetterCard()"
+          aria-expanded="false"
+          aria-controls="letter-collapse-box"
+          class="px-6 py-2.5 rounded-full bg-inkMain text-white text-sm font-medium hover:opacity-90 active:scale-95 transition-all"
+        >
+          เปิดอ่านข้อความ
+        </button>
+      </div>
+
+      <!-- Collapsible Letter Content (starts collapsed) -->
+      <div id="letter-collapse-box" class="letter-collapse mt-5 text-left" aria-hidden="true">
+        <div class="letter-inner">
+          <div class="bg-white rounded-2xl p-5 border border-melonSoft shadow-sm space-y-3 text-sm leading-relaxed text-inkMain">
+            <p class="font-bold text-melonRed text-base">ถึง พี่โม,</p>
+            <p id="special-letter-text">
+              ในตามเดิมปีนี้มันก็คงจะเป็นปีที่ธรรมดาๆ เหมือนในปีที่ผ่านๆมาของเค้า แต่ในปีนี้ ทุกอย่างมันกลับต่างออกไป เมื่อมีโมเค้ามาในชีวิตของพีช และที่พีชทำทุกอย่างขึ้นมานี้ พีชอยากจะบอกโมว่า โมเก่งที่สุดเลยนะ ในทุกๆด้าน โมเป็นทั้งแฟนที่สุดยอดสุดๆให้พีช เป็นคนที่เก่งสุดๆ ปากบอกตัวเองขี้เกียจ แต่โมก็ยังขยันทำงานในทุกๆวัน โมอาจจะกดดันในหลายๆเรื่องที่ผ่านมา พีชอยากจะบอกโมไว้ว่า หลังจากนี้และตลอดไป เรามีกันและกัน แม้ว่าในบางครั้งพีชอาจจะทำตัวไม่น่ารักไปเยอะ แต่ในใจจริงๆ เวลาพีชอยู่กับโม พีชไม่ได้อยากไปไหนเลยนะ ในปีใหม่ปีนี้เราได้อยู่ด้วยกันข้ามปี พีชอยากจะขอให้โม อยู่พีชให้พีชกวนแบบนี้ไปนานๆ สุขภาพร่างกายแข็งแรง และแน่นอน ขอให้สภาพคล่องการเงินไหลปรื้ดเหมือนความรักที่พีชมีให้โมไหลทะลักท่วมหัว และไม่อยากให้แกกดดันตัวเองมากไป เมื่อเราศรัทรา ทุกอย่างจะไปได้ด้วยดี 🙇‍♂️
+            </p>
+            <p class="text-right font-bold text-freshGreen pt-1">— จาก พีช (2026)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERACTIVE 2027 QUESTION CARD (NO REPLY / NO WEBHOOK)
+    ========================================================== -->
+    <section id="ending-section" class="bg-white rounded-[2rem] p-6 shadow-card border border-melonSoft text-center space-y-4">
+      <div class="text-4xl" aria-hidden="true">🎆</div>
+      <h2 class="text-xl sm:text-2xl font-bold text-inkMain leading-snug">
+        พร้อมลุยปี 2027 ไปด้วยกันไหม?
+      </h2>
+      <p class="text-xs sm:text-sm text-inkMuted">เลือกคำตอบได้เลยนะ 👇</p>
+
+      <div class="space-y-3 pt-1">
+        <button
+          type="button"
+          onclick="selectAnswer('travel')"
+          class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-freshGreen to-mintGreen text-white font-semibold text-sm sm:text-base shadow-soft hover:brightness-105 active:scale-[0.98] transition-all"
+        >
+          ปีหน้าจะได้ไปเที่ยวแล้วว
+        </button>
+
+        <button
+          type="button"
+          onclick="selectAnswer('rarely')"
+          class="w-full py-3.5 px-4 rounded-2xl bg-melonSoft text-melonRed border border-melonBorder font-semibold text-sm sm:text-base hover:bg-melonPink/20 active:scale-[0.98] transition-all"
+        >
+          ปีหน้าไม่ได้เจอกันบ่อยๆแล้ว
+        </button>
+      </div>
+
+      <!-- Visual feedback reply box -->
+      <div id="reply-box" class="rounded-2xl bg-cream border border-melonSoft p-4 text-sm text-inkMain leading-relaxed">
+        เย้! ขอบคุณนะพี่โม ไว้ปี 2027 มาเก็บความทรงจำดี ๆ เพิ่มด้วยกันอีกนะ 🍉✨
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-inkMuted/80 pt-1">
+      2026 Year in Review • พีช &amp; พี่โม
+    </footer>
+  </main>
+
+  <script>
+    // ---------------------------------------------------------
+    // Navigation & Carousel Helpers
+    // ---------------------------------------------------------
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    const storyCarousel = document.getElementById('story-carousel');
+    const carouselDots = Array.from(document.querySelectorAll('.carousel-dot'));
+
+    function scrollCarouselTo(index) {
+      if (!storyCarousel) return;
+      const cards = storyCarousel.children;
+      if (!cards[index]) return;
+      storyCarousel.scrollTo({
+        left: cards[index].offsetLeft - storyCarousel.offsetLeft,
+        behavior: 'smooth'
+      });
+    }
+
+    function syncCarouselDots() {
+      if (!storyCarousel || carouselDots.length === 0) return;
+      const cards = Array.from(storyCarousel.children);
+      if (cards.length === 0) return;
+      const center = storyCarousel.scrollLeft + storyCarousel.clientWidth * 0.5;
+      let activeIndex = 0;
+      let bestDist = Infinity;
+      cards.forEach(function (card, idx) {
+        const cardCenter = card.offsetLeft + card.clientWidth * 0.5;
+        const dist = Math.abs(center - cardCenter);
+        if (dist < bestDist) {
+          bestDist = dist;
+          activeIndex = idx;
+        }
+      });
+      carouselDots.forEach(function (dot, idx) {
+        if (idx === activeIndex) {
+          dot.className = 'carousel-dot w-6 h-2 rounded-full bg-melonRed transition-all';
+        } else {
+          dot.className = 'carousel-dot w-2 h-2 rounded-full bg-melonBorder transition-all';
+        }
+      });
+    }
+
+    if (storyCarousel) {
+      storyCarousel.addEventListener('scroll', syncCarouselDots, { passive: true });
+    }
+
+    // ---------------------------------------------------------
+    // Days Together Calculator (Since 24 July 2026 / 24 ก.ค. 2569)
+    // ---------------------------------------------------------
+    const RELATIONSHIP_START_ISO = '2026-07-24';
+
+    function calculateDaysSince(isoDateStr) {
+      const parts = isoDateStr.split('-').map(Number);
+      if (parts.length !== 3) return 0;
+      const startUtc = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+      const now = new Date();
+      const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffDays = Math.floor((todayUtc - startUtc) / 86400000);
+      return diffDays >= 0 ? diffDays : 0;
+    }
+
+    function updateDaysTogetherStat() {
+      const el = document.getElementById('days-together-value');
+      if (!el) return;
+      el.textContent = String(calculateDaysSince(RELATIONSHIP_START_ISO));
+    }
+
+    updateDaysTogetherStat();
+
+    // ---------------------------------------------------------
+    // Collapsible Special Message Card (Direct Toggle)
+    // ---------------------------------------------------------
+    let isLetterOpen = false;
+
+    function toggleLetterCard() {
+      isLetterOpen = !isLetterOpen;
+      const box = document.getElementById('letter-collapse-box');
+      const btn = document.getElementById('toggle-letter-btn');
+      if (box) {
+        box.classList.toggle('open', isLetterOpen);
+        box.setAttribute('aria-hidden', String(!isLetterOpen));
+      }
+      if (btn) {
+        btn.textContent = isLetterOpen ? 'ซ่อนข้อความ' : 'เปิดอ่านข้อความ';
+        btn.setAttribute('aria-expanded', String(isLetterOpen));
+      }
+      if (isLetterOpen) {
+        launchConfetti(40);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // Subtle Popup Toast Helper
+    // ---------------------------------------------------------
+    let toastTimerId = null;
+
+    function showPopupToast(message, badgeText, badgeBgClass) {
+      const toast = document.getElementById('popup-toast');
+      const textEl = document.getElementById('popup-toast-text');
+      const badgeEl = document.getElementById('popup-toast-badge');
+      if (!toast || !textEl || !badgeEl) return;
+
+      textEl.textContent = message;
+      badgeEl.textContent = badgeText || '🍉';
+      badgeEl.className = 'w-5 h-5 rounded-full ' + (badgeBgClass || 'bg-melonRed') + ' text-white flex items-center justify-center text-[11px] shrink-0';
+
+      toast.classList.add('show');
+      if (toastTimerId) {
+        clearTimeout(toastTimerId);
+      }
+      toastTimerId = setTimeout(function () {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    // ---------------------------------------------------------
+    // Interactive 2027 Question (Exact Strings + Subtle Popup)
+    // ---------------------------------------------------------
+    function selectAnswer(choice) {
+      const replyBox = document.getElementById('reply-box');
+      if (!replyBox) return;
+
+      if (choice === 'travel') {
+        const message = 'ไปเที่ยวไหนกันดี';
+        replyBox.textContent = message;
+        showPopupToast(message, '✈️', 'bg-freshGreen');
+        launchConfetti(110);
+      } else {
+        const message = 'แต่ตอนเจอกันแต่ละครั้งจะพิเศษกว่าเดิมไงง🤍';
+        replyBox.textContent = message;
+        showPopupToast(message, '🤍', 'bg-melonRed');
+        launchConfetti(65);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // Music Player Widget (รักจากดวงใจ - สุชาติ ชวางกูร)
+    // ---------------------------------------------------------
+    const audioEl = document.getElementById('recap-audio');
+    const playIcon = document.getElementById('music-play-icon');
+    const subtitleEl = document.getElementById('music-subtitle');
+    const progressEl = document.getElementById('music-progress');
+    const currentTimeEl = document.getElementById('music-current-time');
+    const durationEl = document.getElementById('music-duration');
+    let objectUrl = null;
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const minutes = Math.floor(sec / 60);
+      const seconds = Math.floor(sec % 60);
+      return minutes + ':' + String(seconds).padStart(2, '0');
+    }
+
+    function handleAudioFileChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      try {
+        if (objectUrl) {
+          URL.revokeObjectURL(objectUrl);
+        }
+        objectUrl = URL.createObjectURL(file);
+        audioEl.src = objectUrl;
+        audioEl.load();
+        audioEl.play().then(function () {
+          playIcon.textContent = '❚❚';
+          subtitleEl.textContent = 'กำลังเล่น: ' + file.name;
+        }).catch(function () {
+          playIcon.textContent = '▶';
+          subtitleEl.textContent = 'พร้อมเล่น: ' + file.name + ' (กดปุ่มเล่นอีกครั้ง)';
+        });
+      } catch (err) {
+        subtitleEl.textContent = 'ไม่สามารถโหลดไฟล์เสียงนี้ได้';
+      }
+    }
+
+    function toggleAudioPlayback() {
+      if (!audioEl.src) {
+        subtitleEl.textContent = 'ยังไม่ได้เลือกไฟล์ MP3 — กด "ไฟล์ MP3" หรือเปิด YouTube ได้เลย';
+        return;
+      }
+
+      if (audioEl.paused) {
+        audioEl.play().then(function () {
+          playIcon.textContent = '❚❚';
+          subtitleEl.textContent = 'กำลังเล่น • รักจากดวงใจ - สุชาติ ชวางกูร';
+        }).catch(function () {
+          subtitleEl.textContent = 'เบราว์เซอร์บล็อกการเล่นอัตโนมัติ ลองแตะอีกครั้ง';
+        });
+      } else {
+        audioEl.pause();
+        playIcon.textContent = '▶';
+        subtitleEl.textContent = 'หยุดชั่วคราว • รักจากดวงใจ - สุชาติ ชวางกูร';
+      }
+    }
+
+    function seekAudio(value) {
+      if (!Number.isFinite(audioEl.duration) || audioEl.duration <= 0) return;
+      const pct = Number(value) / 100;
+      audioEl.currentTime = pct * audioEl.duration;
+    }
+
+    audioEl.addEventListener('loadedmetadata', function () {
+      durationEl.textContent = formatTime(audioEl.duration);
+    });
+
+    audioEl.addEventListener('timeupdate', function () {
+      currentTimeEl.textContent = formatTime(audioEl.currentTime);
+      if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+        progressEl.value = String((audioEl.currentTime / audioEl.duration) * 100);
+      }
+    });
+
+    audioEl.addEventListener('ended', function () {
+      playIcon.textContent = '▶';
+      progressEl.value = '0';
+      currentTimeEl.textContent = '0:00';
+      subtitleEl.textContent = 'เล่นจบแล้ว • รักจากดวงใจ - สุชาติ ชวางกูร';
+    });
+
+    // ---------------------------------------------------------
+    // Soft Pastel Confetti Canvas
+    // ---------------------------------------------------------
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiFrameId = null;
+
+    function resizeConfettiCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      confettiCanvas.width = Math.floor(window.innerWidth * dpr);
+      confettiCanvas.height = Math.floor(window.innerHeight * dpr);
+      confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function launchConfetti(count) {
+      const palette = ['#FF9AA2', '#FFB7B2', '#FFDAC1', '#B5EAD7', '#C7CEEA', '#7BED9F'];
+      const total = count || 80;
+
+      for (let i = 0; i < total; i++) {
+        confettiPieces.push({
+          x: Math.random() * window.innerWidth,
+          y: -15 - Math.random() * 140,
+          w: 6 + Math.random() * 7,
+          h: 4 + Math.random() * 5,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: 1.8 + Math.random() * 3.1,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.14,
+          alpha: 0.92
+        });
+      }
+
+      if (!confettiFrameId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      confettiPieces = confettiPieces.filter(function (p) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.angle += p.spin;
+        if (p.y > window.innerHeight + 30) {
+          p.alpha -= 0.08;
+        }
+
+        if (p.alpha <= 0) return false;
+
+        confettiCtx.save();
+        confettiCtx.globalAlpha = Math.max(0, p.alpha);
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.angle);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        confettiCtx.restore();
+        return true;
+      });
+
+      if (confettiPieces.length > 0) {
+        confettiFrameId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiFrameId = null;
+      }
+    }
+
+    // Gentle initial confetti burst on load
+    window.addEventListener('load', function () {
+      launchConfetti(45);
+    });
+  </script>
+</body>
+</html>
